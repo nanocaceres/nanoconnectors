@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NanoConnectors — SDD, Reverse Web &amp; Design-Taste Orchestrator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="logo"><span class="dot"></span>NANOCONNECTORS<small>// v3.0 · SDD + Taste &amp; Motion + GateGuard</small></div>
+    <div class="spacer"></div>
+    <span class="rule1">regla #1 · no se programa sin spec aprobada</span>
+    <div class="zoom-ctrl" title="Tamaño de texto">
+      <span class="zoom-btn" id="zMinus">A−</span>
+      <span class="zoom-btn active" id="zReset">A</span>
+      <span class="zoom-btn" id="zPlus">A+</span>
+    </div>
+    <div class="hbtns">
+      <button class="btn ai" id="openAiModal">✨ idea con IA</button>
+      <div class="ex-wrap">
+        <button class="btn ghost" id="loadExample" type="button" aria-expanded="false">◇ ejemplos ▾</button>
+        <div class="ex-menu" id="exampleMenu" role="menu"></div>
+      </div>
+      <button class="btn ghost" id="importBtn">↑ importar</button>
+      <button class="btn ghost" id="exportBtn">↓ config</button>
+      <button class="btn primary" id="zipBtn">⬇ descargar .zip</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="kicker">// orquestador de andamiaje SDD · <b>Antigravity + OpenCode</b> · Taste-Skill + Emil Motion + REA</div>
+  <h1>Diseña el proyecto<br><em>entero</em> con IA<br>en tu propio entorno.</h1>
+  <p class="lede">Selecciona el <b>Arquetipo de Proyecto</b> o usa <b>✨ idea con IA</b> (desde Briefing o Reverse Engineering Web ➔ WordPress) para generar un andamiaje con Squad calibrado, dirección de arte anti-slop, física de movimiento y Hooks reactivos (GateGuard).</p>
+  <div class="stats">
+    <div class="stat"><div class="n" id="stAgents">5</div><div class="l">agentes en squad</div></div>
+    <div class="stat"><div class="n" id="stHooks">3</div><div class="l">hooks GateGuard</div></div>
+    <div class="stat"><div class="n">7</div><div class="l">fases SDD</div></div>
+    <div class="stat"><div class="n" id="stDocs">6</div><div class="l">artefactos .md</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">entornos (IDE+CLI)</div></div>
+  </div>
+  <div class="pipe" id="pipe"></div>
+</div>
+
+<div class="wrap grid">
+  <!-- FORM -->
+  <aside class="panel">
+    <div class="phead"><span class="t">Contexto del proyecto</span><span class="c" id="fillc">0/17</span></div>
+    <div class="formscroll" id="form"></div>
+    <div class="formfoot">
+      <button class="btn primary" id="regen" style="flex:1">↻ regenerar</button>
+      <button class="btn ghost" id="resetBtn">limpiar</button>
+    </div>
+  </aside>
+
+  <!-- OUTPUT -->
+  <main class="panel">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="docs">📄 artefactos SDD <span class="badge" id="bDocs">6</span></button>
+      <button class="tab" data-tab="agents">🤖 agentes (squad) <span class="badge" id="bAgents">5</span></button>
+      <button class="tab" data-tab="hooks">🛡️ GateGuard &amp; Hooks <span class="badge" id="bHooks">3</span></button>
+      <button class="tab" data-tab="master">⚙️ config, Skills &amp; MCP</button>
+      <button class="tab" data-tab="kick">🗓️ protocolo SDD</button>
+    </div>
+    <div class="ctx-strip" id="ctxStrip"></div>
+    <div class="tabwrap">
+      <div class="tabpanel active" id="tab-docs">
+        <div class="note" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+          <span>Artefactos SDD rellenados con tu contexto y arquetipo. La base innegociable para que Antigravity u OpenCode trabajen sin desviarse.</span>
+          <button class="btn ghost" id="copyAllDocs">⧉ copiar todo</button>
+        </div>
+        <div id="docs"></div>
+      </div>
+      <div class="tabpanel" id="tab-agents">
+        <div class="note">El perfil Primario para tu IDE (Antigravity), el núcleo orquestador CLI y el <b>Squad de Especialistas ECC + Taste &amp; Motion</b> seleccionado para este arquetipo.</div>
+        <div id="agents"></div>
+      </div>
+      <div class="tabpanel" id="tab-hooks">
+        <div class="note"><b>GateGuard ECC</b>: Hooks reactivos automáticos que interceptan comandos, escrituras y auditorías de navegador antes de aprobar tareas.</div>
+        <div id="hooks"></div>
+      </div>
+      <div class="tabpanel" id="tab-master">
+        <div class="note">Archivos de configuración (Model Context Protocol), Skills (<code>design-taste</code> + <code>motion-craft</code>), Reglas Modulares y Comandos SDD empaquetados en el <code>.zip</code>.</div>
+        <div id="master"></div>
+      </div>
+      <div class="tabpanel" id="tab-kick">
+        <div class="note">Flujo estandarizado Spec-Driven Development (SDD). Marca a medida que avanzas de la constitución a la validación.</div>
+        <div id="kick"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="wrap">NANOCONNECTORS · generador de andamiaje multiagente (Antigravity + OpenCode) · v3.0 Modular · diseño antes que código</footer>
+
+<!-- MODAL IDEA CON IA -->
+<div class="modal-backdrop" id="aiModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="mhead">
+      <h2 id="aiModalTitle">✨ NanoConnectors AI Architect &amp; Reverse Engineer</h2>
+      <button class="close" id="closeAiModal" title="Cerrar">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tabOpt1" type="button">
+        <span>💡 Opción 1: Desde Idea / Briefing</span>
+        <span class="modal-tab-badge">Audio / Notas</span>
+      </button>
+      <button class="modal-tab wp" id="tabOpt2" type="button">
+        <span>🌐 Opción 2: Reverse Web ➔ WordPress</span>
+        <span class="modal-tab-badge" style="background:rgba(56,151,240,.2);color:#3897f0">Método REA</span>
+      </button>
+    </div>
+
+    <!-- PANEL OPCION 1: IDEA / BRIEFING -->
+    <div class="mbody" id="modalPanelOpt1">
+      <div class="mstep">
+        <div class="mstep-t">01 · Copia el Prompt Extractor con Detección de Arquetipo</div>
+        <p>Pega este prompt en Gemini, Claude o ChatGPT junto con la idea o transcripción de la reunión con el cliente. La IA clasificará el arquetipo, inferirá el backend, prescribirá el Squad (incluyendo Taste &amp; Motion) y los hooks GateGuard.</p>
+        <button class="btn" id="copyExtractorBtn">⧉ copiar prompt entrevistador y arquitecto</button>
+      </div>
+      <div class="mstep" style="margin-bottom:0">
+        <div class="mstep-t">02 · Pega aquí el JSON generado por la IA</div>
+        <p>Acepta el JSON puro o envuelto en bloques <code>```json ... ```</code>. Al aplicarlo, se configurará el arquetipo, el squad de especialistas, el nivel de GateGuard y todos los campos del proyecto.</p>
+        <textarea id="aiJsonInput" placeholder='{
+  "projectName": "PulseSocial",
+  "archetype": "social_network",
+  "backendTier": "supabase",
+  "problem": "...",
+  "mvp": "...",
+  "suggestedSquad": ["feed-realtime-architect", "rls-privacy-sentinel", "silent-failure-hunter"],
+  "gateGuardLevel": "strict"
+}'></textarea>
+      </div>
+    </div>
+
+    <!-- PANEL OPCION 2: REVERSE ENGINEERING WEB -> WORDPRESS (REA) -->
+    <div class="mbody" id="modalPanelOpt2" style="display:none">
+      <div class="note" style="border-left-color:#3897f0;background:rgba(56,151,240,.06);margin-bottom:16px">
+        <b>Método Clean-Room (inspirado en REA + Taste-Skill + Emil Motion):</b> Separa lo local/visible (secciones, layout, tokens CSS, microinteracciones) del servidor privado. Reconstruye la web de referencia desde el comportamiento y la mapea a bloques Gutenberg nativos, <code>theme.json</code> y CPTs en WordPress.
+      </div>
+      <div class="mstep">
+        <div class="mstep-t">01 · Copia el Prompt Inspector de Ingeniería Inversa (Web ➔ WordPress)</div>
+        <p>Pega este prompt en un LLM con navegación web o con inspección de código (o pega la URL / el HTML de la web que quieres replicar o adaptar). Extraerá la arquitectura de información, tokens de diseño, física de animación y generará la spec de WordPress.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="copyReverseWpBtn" style="border-color:rgba(56,151,240,.5);color:#3897f0">⧉ copiar prompt manual (URL / HTML)</button>
+          <button class="btn" id="copyReverseMcpBtn" style="border-color:rgba(0,240,255,.45);color:var(--accent)">🦀 copiar prompt MCP Craft Anything</button>
+        </div>
+      </div>
+      <div class="mstep" style="margin-bottom:0">
+        <div class="mstep-t">02 · Pega aquí el JSON generado para WordPress</div>
+        <p>Al aplicarlo, NanoConnectors configurará el arquetipo <b>🅿️ Sitio Web WordPress (FSE &amp; Bloques)</b>, el backend <b>WordPress Core + ACF Engine</b>, el squad WP + Taste &amp; Motion y la primera spec SDD para maquetar el tema.</p>
+        <textarea id="aiJsonInputWp" placeholder='{
+  "projectName": "NovaBrandWP",
+  "archetype": "wordpress_site",
+  "backendTier": "wordpress",
+  "problem": "El cliente necesita replicar la estructura y alto impacto visual de stripe.com en un tema editable en WordPress.",
+  "mvp": "Tema de bloques FSE con Hero dinámico, grid de servicios ACF y formulario de contacto nativo.",
+  "suggestedSquad": ["wp-theme-architect", "gutenberg-block-crafter", "taste-art-director", "ui-motion-designer"],
+  "gateGuardLevel": "standard"
+}'></textarea>
+      </div>
+    </div>
+
+    <div class="mfoot">
+      <button class="btn ghost" id="cancelAiModal">cancelar</button>
+      <button class="btn primary" id="applyAiJson">⚡ autorellenar proyecto &amp; squad</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<input type="file" id="fileInput" accept="application/json,.json">
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

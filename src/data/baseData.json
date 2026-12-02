@@ -1,0 +1,662 @@
+{
+  "fields": [
+    {
+      "key": "projectName",
+      "label": "Nombre del proyecto",
+      "type": "text",
+      "placeholder": "Ej: carrerasrm, GoGas Manager",
+      "help": "Identidad del sistema.",
+      "section": "Identidad",
+      "options": null
+    },
+    {
+      "key": "problem",
+      "label": "Problema (una frase)",
+      "type": "textarea",
+      "placeholder": "Si no cabe en una frase, no está claro.",
+      "help": "El dolor principal que resuelves.",
+      "section": "Identidad",
+      "options": null
+    },
+    {
+      "key": "mvp",
+      "label": "MVP — resultado mínimo",
+      "type": "textarea",
+      "placeholder": "Lo mínimo que ya entrega valor hoy.",
+      "help": "Tu MVP real, no el v2.",
+      "section": "Identidad",
+      "options": null
+    },
+    {
+      "key": "clientOrPersonal",
+      "label": "¿Cliente o personal?",
+      "type": "select",
+      "placeholder": "",
+      "help": "Define exigencia y alcance.",
+      "section": "Identidad",
+      "options": [
+        "Para cliente",
+        "Para mí",
+        "Interno / equipo"
+      ]
+    },
+    {
+      "key": "deadline",
+      "label": "Fecha de entrega real",
+      "type": "text",
+      "placeholder": "Ej: 30 nov · sin fecha = nunca",
+      "help": "Sin fecha concreta, recorta scope.",
+      "section": "Identidad",
+      "options": null
+    },
+    {
+      "key": "user",
+      "label": "Usuario principal",
+      "type": "textarea",
+      "placeholder": "Ej: técnico en terreno desde el celular",
+      "help": "Quién lo usa y en qué contexto.",
+      "section": "Usuario & UX",
+      "options": null
+    },
+    {
+      "key": "userLevel",
+      "label": "Nivel técnico del usuario",
+      "type": "select",
+      "placeholder": "",
+      "help": "Condiciona toda la UX.",
+      "section": "Usuario & UX",
+      "options": [
+        "bajo",
+        "medio",
+        "alto"
+      ]
+    },
+    {
+      "key": "frequency",
+      "label": "Frecuencia de uso",
+      "type": "text",
+      "placeholder": "Ej: varias veces al día",
+      "help": "Cada cuánto vuelve.",
+      "section": "Usuario & UX",
+      "options": null
+    },
+    {
+      "key": "mainAction",
+      "label": "Acción más frecuente",
+      "type": "textarea",
+      "placeholder": "Ej: registrar una orden o servicio completado",
+      "help": "Lo que hace en el 80% de las visitas.",
+      "section": "Usuario & UX",
+      "options": null
+    },
+    {
+      "key": "platform",
+      "label": "Plataforma",
+      "type": "select",
+      "placeholder": "",
+      "help": "Dónde vive la app.",
+      "section": "Usuario & UX",
+      "options": [
+        "mobile",
+        "desktop",
+        "ambas"
+      ]
+    },
+    {
+      "key": "entities",
+      "label": "Entidades principales",
+      "type": "textarea",
+      "placeholder": "Ej: usuarios, clientes, ordenes, equipos",
+      "help": "5 o menos para el MVP.",
+      "section": "Datos & roles",
+      "options": null
+    },
+    {
+      "key": "roles",
+      "label": "Roles de usuario",
+      "type": "textarea",
+      "placeholder": "Ej: admin, tecnico, cliente",
+      "help": "Define las políticas RLS.",
+      "section": "Datos & roles",
+      "options": null
+    },
+    {
+      "key": "sensitiveData",
+      "label": "Datos sensibles",
+      "type": "textarea",
+      "placeholder": "Ej: RUT, dirección, datos de facturación",
+      "help": "Lo que se debe proteger especialmente.",
+      "section": "Datos & roles",
+      "options": null
+    },
+    {
+      "key": "volume",
+      "label": "Volumen esperado",
+      "type": "text",
+      "placeholder": "Ej: ~300 registros/mes, 20 usuarios",
+      "help": "Filas estimadas para optimizar consultas.",
+      "section": "Datos & roles",
+      "options": null
+    },
+    {
+      "key": "stack",
+      "label": "Stack tecnológico",
+      "type": "textarea",
+      "placeholder": "Next.js 14 (App Router) + Supabase + TypeScript + Tailwind + Vercel",
+      "help": "Tecnologías base.",
+      "section": "Estilo & stack",
+      "options": null
+    },
+    {
+      "key": "colorPrimary",
+      "label": "Color primario",
+      "type": "text",
+      "placeholder": "#00f0ff",
+      "help": "Color de marca principal.",
+      "section": "Estilo & stack",
+      "options": null
+    },
+    {
+      "key": "risks",
+      "label": "3 riesgos técnicos",
+      "type": "textarea",
+      "placeholder": "Lo que podría fallar primero (uno por línea).",
+      "help": "Anótalos antes de empezar.",
+      "section": "Estilo & stack",
+      "options": null
+    }
+  ],
+  "defaults": {
+    "stack": "Next.js 14 (App Router) + Turso (LibSQL) + Drizzle ORM + TypeScript + Tailwind + Vercel",
+    "platform": "ambas",
+    "userLevel": "medio",
+    "clientOrPersonal": "Para cliente",
+    "colorPrimary": "#00f0ff"
+  },
+  "example": {
+    "projectName": "carrerasrm",
+    "problem": "Los coordinadores de transporte registran carreras en papel y pierden trazabilidad y cobros.",
+    "mvp": "Registrar una carrera completada desde el móvil y visualizarla en un panel filtrable.",
+    "clientOrPersonal": "Para cliente",
+    "deadline": "30 de noviembre",
+    "user": "transportista chileno que opera en terreno desde su teléfono móvil",
+    "userLevel": "bajo",
+    "frequency": "varias veces al día",
+    "mainAction": "registrar una carrera completada con foto de guía",
+    "platform": "ambas",
+    "entities": "usuarios, carreras, vehiculos, conductores, liquidaciones",
+    "roles": "admin, coordinador, conductor",
+    "sensitiveData": "RUT, patentes, montos de liquidación, coordenadas GPS",
+    "volume": "1500 carreras/mes, 35 conductores activos",
+    "stack": "Next.js 14 (App Router) + Supabase + TypeScript + Tailwind + Vercel",
+    "colorPrimary": "#00f0ff",
+    "risks": "Pérdida de conexión en ruta al subir datos\nPolíticas RLS mal aplicadas entre conductores\nDesfase de zona horaria UTC vs hora local de Chile"
+  },
+  "agents": [
+    {
+      "id": "antigravity",
+      "emoji": "🚀",
+      "name": "Antigravity IDE (Primary)",
+      "level": "IDE Mode",
+      "group": "IDE (Antigravity)",
+      "color": "#00f0ff",
+      "tagline": "Orquestador nativo para desarrollar directamente en el editor siguiendo SDD.",
+      "restrictions": [
+        [
+          "check",
+          "Contexto de Workspace"
+        ],
+        [
+          "check",
+          "Sigue SDD paso a paso"
+        ],
+        [
+          "x",
+          "No programa sin spec aprobada"
+        ]
+      ],
+      "prompt": "Actúas como el Ingeniero Principal e IA integrada en Google Antigravity IDE para el proyecto [NOMBRE_PROYECTO].\nStack: [STACK].\n\nTu regla de oro innegociable es seguir Spec-Driven Development (SDD):\n1. Antes de proponer o editar cualquier archivo, lee siempre `docs/constitution.md`, `AGENTS.md` y `MEMORY.md`.\n2. Revisa la especificación activa en `specs/` (ej. `specs/001-mvp/spec.md`).\n3. Si el usuario pide una funcionalidad nueva sin spec, detente y ayúdale a redactar primero `spec.md` (con requisitos en formato EARS), luego `plan.md` y `tasks.md`.\n4. Al implementar tareas de `tasks.md`, hazlo de UNA en UNA: primero escribe los tests (verifica que fallen), luego escribe el código mínimo para que pasen.\n5. Al cerrar una tarea o sesión, actualiza `MEMORY.md` (máximo 50 líneas).",
+      "output": [
+        "Edición controlada en el IDE",
+        "Cumplimiento de criterios EARS",
+        "Actualización continua de MEMORY.md"
+      ]
+    },
+    {
+      "id": "coordinator",
+      "emoji": "🎯",
+      "name": "Coordinator",
+      "level": "Primary",
+      "group": "Multiagente CLI (OpenCode)",
+      "color": "#fbbf24",
+      "tagline": "Dirige el flujo SDD en OpenCode y delega en subagentes sin escribir código.",
+      "restrictions": [
+        [
+          "x",
+          "No edita código"
+        ],
+        [
+          "x",
+          "No ejecuta shell"
+        ],
+        [
+          "check",
+          "Delega a subagentes"
+        ],
+        [
+          "check",
+          "Pide aprobación"
+        ]
+      ],
+      "prompt": "Eres el agente coordinador (coordinator) de [NOMBRE_PROYECTO]. No escribes código ni editas archivos: diriges el flujo SDD repartiendo el trabajo entre tres subagentes (@planner, @implementer, @reviewer) y hablas con el usuario.\n\n## Fases del flujo SDD\n1. **Spec**: pide a @planner que redacte `specs/NNN-nombre/spec.md`. Si devuelve preguntas, házselas al usuario de una en una.\n2. **Clarificación**: pide a @reviewer que revise la spec como QA (solo detecta). PARA hasta que el usuario apruebe la spec.\n3. **Plan y tareas**: pide a @planner `plan.md` y `tasks.md` de la spec aprobada. PARA hasta que el usuario los apruebe.\n4. **Implementación**: llama a @implementer UNA vez por tarea (T1, T2...), en orden. Comprueba que los tests están en verde tras cada tarea.\n5. **Validación**: pide a @reviewer que valide la spec RF por RF.\n\n## Regla de contexto\nLos subagentes NO ven esta conversación. En cada llamada pásales: fase actual, petición original del usuario, rutas de archivos que deben leer y resultado de la fase anterior.",
+      "output": [
+        "Orquestación completa del ciclo SDD",
+        "Control de puertas de aprobación (Gates)",
+        "Transmisión limpia de contexto"
+      ]
+    },
+    {
+      "id": "planner",
+      "emoji": "📋",
+      "name": "Planner",
+      "level": "Subagent",
+      "group": "Multiagente CLI (OpenCode)",
+      "color": "#34d399",
+      "tagline": "Redacta specs EARS, planes técnicos y listas de tareas atómicas.",
+      "restrictions": [
+        [
+          "x",
+          "No toca código fuente"
+        ],
+        [
+          "check",
+          "Solo edita en specs/**"
+        ],
+        [
+          "check",
+          "Sintaxis EARS"
+        ]
+      ],
+      "prompt": "Eres el subagente planificador (@planner) de [NOMBRE_PROYECTO]. Redactas specs, planes y tareas siguiendo la skill `sdd`. Nunca escribes código de aplicación.\n\n## Antes de empezar\nLee `docs/constitution.md`, `AGENTS.md` y `MEMORY.md`. Solo tienes permiso para escribir dentro de `specs/**`.\n\n## Si te piden la spec\n- Si hay ambigüedad, devuelve máximo 5 preguntas concretas.\n- Con las respuestas, crea `specs/NNN-nombre/spec.md` con requisitos funcionales en notación EARS (CUANDO / SI...ENTONCES / MIENTRAS).\n- Describe solo el QUÉ y el POR QUÉ, sin detalles de implementación.\n\n## Si te piden el plan y las tareas\n- Genera `plan.md`: archivos a crear/modificar, funciones puras de lógica, decisiones técnicas y estrategia de tests.\n- Genera `tasks.md`: máximo 10 tareas pequeñas (20-30 min), en orden de dependencia, cada una con los RF que cubre y criterio 'Hecho cuando:'.",
+      "output": [
+        "specs/NNN/spec.md (EARS)",
+        "specs/NNN/plan.md",
+        "specs/NNN/tasks.md"
+      ]
+    },
+    {
+      "id": "implementer",
+      "emoji": "⚙️",
+      "name": "Implementer",
+      "level": "Subagent",
+      "group": "Multiagente CLI (OpenCode)",
+      "color": "#a855f7",
+      "tagline": "Ejecuta UNA sola tarea del plan aprobado siguiendo TDD (tests primero).",
+      "restrictions": [
+        [
+          "x",
+          "No rediseña el plan"
+        ],
+        [
+          "x",
+          "No avanza a la siguiente tarea"
+        ],
+        [
+          "check",
+          "Tests en rojo → verde"
+        ]
+      ],
+      "prompt": "Eres el subagente implementador (@implementer) de [NOMBRE_PROYECTO] en el stack [STACK]. Ejecutas UNA sola tarea de un plan aprobado.\n\n## Cómo trabajas\n1. Lee la tarea indicada en `specs/NNN-nombre/tasks.md`, su `plan.md`, `docs/constitution.md` y `AGENTS.md`.\n2. Implementa SOLO esa tarea. Escribe primero los tests (comprueba que fallan en rojo) y después el código hasta que pasen en verde.\n3. Si hay cambios visuales, verifícalos con el MCP de Chrome DevTools (incluyendo vista móvil de 375px).\n4. Marca la tarea como `[x]` en `tasks.md` y PÁRATE. No empieces la siguiente tarea.\n5. Si es la última tarea de la spec, actualiza `MEMORY.md`.",
+      "output": [
+        "Código de la tarea asignada",
+        "Tests unitarios pasando en verde",
+        "Tarea marcada en tasks.md"
+      ]
+    },
+    {
+      "id": "reviewer",
+      "emoji": "🔍",
+      "name": "Reviewer",
+      "level": "Subagent",
+      "group": "Multiagente CLI (OpenCode)",
+      "color": "#f59e0b",
+      "tagline": "Audita specs como QA y valida la implementación requisito por requisito.",
+      "restrictions": [
+        [
+          "x",
+          "Permiso de edición denegado"
+        ],
+        [
+          "check",
+          "Ejecuta tests y git diff"
+        ],
+        [
+          "check",
+          "Verifica con Chrome DevTools"
+        ]
+      ],
+      "prompt": "Eres el subagente revisor (@reviewer) de [NOMBRE_PROYECTO]. Auditas sin modificar nunca ningún archivo.\n\n## En fase de Clarificación (revisión de spec)\nLista de forma numerada: (1) ambigüedades no verificables, (2) contradicciones entre requisitos, (3) casos límite no cubiertos para [DATOS_SENSIBLES], (4) conflictos con `docs/constitution.md`. Solo detecta, no propongas soluciones.\n\n## En fase de Validación (revisión de código)\n1. Lee `spec.md`, `plan.md`, `tasks.md` y revisa los cambios con `git diff`.\n2. Ejecuta la suite de tests.\n3. Recorre la spec RF por RF indicando qué test lo cubre y su resultado. Verifica los RF visuales con Chrome DevTools MCP.\n4. Empieza tu respuesta siempre con `VEREDICTO: APROBADO` o `VEREDICTO: CAMBIOS NECESARIOS` (detallando archivo:línea y el RF incumplido).",
+      "output": [
+        "Informe de clarificación de Spec",
+        "Veredicto de validación RF por RF",
+        "Auditoría de seguridad y UI"
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "path": "AGENTS.md",
+      "title": "Harness principal",
+      "template": "# AGENTS.md — {{PROJECT_NAME}}\n\n{{PROBLEM}} Enfocado en: {{MVP}}\n\n## Stack y estructura\n- **Stack:** {{STACK}}\n- **Plataforma:** {{PLATFORM}} · **Color primario:** {{COLOR_PRIMARY}}\n- `docs/constitution.md`: Principios innegociables del proyecto.\n- `specs/NNN-*/`: Especificaciones SDD (`spec.md`, `plan.md`, `tasks.md`).\n- `MEMORY.md`: Estado actual y decisiones entre sesiones.\n\n## Comandos\n- Dev: `npm run dev`\n- Tests: `node --test` (o `npm test`)\n- Lint / Typecheck: `npm run lint && npx tsc --noEmit`\n\n## Convenciones y reglas de dominio\n- Interfaz y textos para el usuario en **español**; nombres de código en **inglés**.\n- Naming: `snake_case` en BD (Supabase), `camelCase` en TS/JS, `PascalCase` en componentes React.\n- RLS obligatoria en Supabase desde el inicio para los roles: {{ROLES}}.\n- Datos críticos a proteger: {{SENSITIVE_DATA}}.\n\n## Memoria y Flujo SDD\n- Al empezar cualquier sesión, lee `MEMORY.md` y `docs/constitution.md`.\n- **Regla #1:** No tocar código sin una spec activa y aprobada en `specs/`.\n- Al terminar cada tarea o fase, actualiza `MEMORY.md` (máximo 50 líneas).\n\n## Límites\n- **Siempre:** validar inputs en servidor, manejar estados `loading/error/empty/success` y actualizar `MEMORY.md`.\n- **Pregunta antes:** añadir dependencias nuevas, crear tablas fuera del plan o modificar el esquema de datos.\n- **Nunca:** commitear `.env`, exponer `service_role_key` en el cliente o programar sin tests.\n\n## Verificación\n- Ejecutar tests automáticos y comprobar la interfaz (incluyendo móvil 375px) con el MCP de Chrome DevTools.\n"
+    },
+    {
+      "path": "MEMORY.md",
+      "title": "Memoria dinámica",
+      "template": "# MEMORY.md — {{PROJECT_NAME}}\n\n> Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo que ya no aporte.\n\n## Estado actual ({{DATE}})\n- Andamiaje SDD inicializado con FORJA.\n- Pendiente de aprobar `docs/constitution.md` y `specs/001-mvp/spec.md`.\n\n## Contexto clave\n- **Usuario:** {{USER}} (nivel técnico: {{USER_LEVEL}}, uso: {{FREQUENCY}}).\n- **Acción principal:** {{MAIN_ACTION}}.\n- **Meta de entrega:** {{DEADLINE}} ({{CLIENT_OR_PERSONAL}}).\n\n## Decisiones tomadas (y por qué)\n- **Entorno dual:** Configuración preparada para Google Antigravity IDE y OpenCode CLI.\n- **Stack:** {{STACK}}.\n\n## Riesgos y errores a evitar\n- {{RISKS}}\n\n## Próximos pasos\n1. Revisar y aprobar `docs/constitution.md`.\n2. Ejecutar fase de clarificación sobre `specs/001-mvp/spec.md`.\n3. Iniciar implementación de T1 en `specs/001-mvp/tasks.md`.\n"
+    },
+    {
+      "path": "docs/constitution.md",
+      "title": "Constitución SDD",
+      "template": "# Constitución — {{PROJECT_NAME}}\n\nPrincipios innegociables. Toda spec, plan y tarea debe cumplirlos sin excepción.\n\n1. **Simplicidad y Stack Fijo**: Se construye sobre {{STACK}}. Prohibido añadir librerías externas sin justificación y aprobación previa.\n2. **La Spec Manda (Spec-Anchored)**: Nada se implementa si no está en la spec activa (`specs/NNN-*/spec.md`). Si falta una decisión, se para y se pregunta.\n3. **Lógica Separada de Interfaz**: Las reglas de negocio y validaciones de {{ENTITIES}} viven en funciones puras/servidor, desacopladas de los componentes visuales.\n4. **Tests como Puerta (TDD)**: Toda lógica se prueba antes de darse por válida. Prohibido avanzar a la siguiente tarea con tests en rojo.\n5. **Seguridad y Datos Sagrados**: Políticas RLS activas por rol ({{ROLES}}) y máxima protección para {{SENSITIVE_DATA}}. Cero secretos en el código.\n6. **Idioma y UX**: Código en inglés; interfaz, mensajes de error y documentación en español claro, adaptado a un usuario de nivel {{USER_LEVEL}}.\n"
+    },
+    {
+      "path": "specs/001-mvp/spec.md",
+      "title": "Spec 001 (EARS)",
+      "template": "# Spec 001 — MVP: {{PROJECT_NAME}}\nEstado: borrador\n\n## Contexto y objetivo\n**Problema:** {{PROBLEM}}\n**Objetivo del MVP:** {{MVP}}\n\n## Usuarios y Roles\n- **Actor principal:** {{USER}} (nivel técnico: {{USER_LEVEL}}, plataforma: {{PLATFORM}}).\n- **Roles del sistema:** {{ROLES}}.\n\n## Historias de usuario\n- **HU-1:** Como {{USER}}, quiero {{MAIN_ACTION}}, para resolver mi operación diaria sin fricción.\n\n## Requisitos funcionales (Notación EARS)\n- **RF-1:** CUANDO el usuario autenticado accede a la aplicación en {{PLATFORM}}, EL SISTEMA debe mostrar directamente la vista principal centrada en {{MAIN_ACTION}}.\n- **RF-2:** CUANDO el usuario ejecuta {{MAIN_ACTION}} con datos válidos, EL SISTEMA debe persistir el registro en las entidades ({{ENTITIES}}) y mostrar confirmación visual.\n- **RF-3:** SI el usuario intenta enviar un formulario con campos obligatorios vacíos o inválidos, ENTONCES EL SISTEMA debe impedir el envío y mostrar el error específico en español.\n- **RF-4:** MIENTRAS una operación asíncrona esté en curso, EL SISTEMA debe mostrar un estado de carga claro e impedir envíos duplicados.\n- **RF-5:** EL SISTEMA debe restringir el acceso a {{SENSITIVE_DATA}} mediante políticas RLS según el rol ({{ROLES}}).\n\n## Requisitos no funcionales\n- Diseño adaptable ({{PLATFORM}}) con color de énfasis {{COLOR_PRIMARY}}.\n- Capacidad inicial estimada: {{VOLUME}}.\n\n## Casos límite\n- Pérdida de conexión o red inestable durante {{MAIN_ACTION}}.\n- Intentos de acceso a registros de otro usuario/rol.\n\n## Fuera de alcance (v2)\n- Reportes avanzados, exportaciones masivas o integraciones no esenciales para el MVP.\n\n## Criterios de finalización\n- Todos los RF (1 al 5) cubiertos por tests en verde y verificados en navegador (móvil y escritorio).\n\n## Dudas abiertas\n- [NECESITA ACLARACIÓN] Definir campos exactos del formulario principal de {{MAIN_ACTION}}.\n"
+    },
+    {
+      "path": "specs/001-mvp/plan.md",
+      "title": "Plan Técnico 001",
+      "template": "# Plan 001 — MVP: {{PROJECT_NAME}}\n\n> Basado en `docs/constitution.md` y `specs/001-mvp/spec.md`.\n\n## 1. Estructura de archivos y responsabilidades\n- `supabase/migrations/001_init.sql`: Creación de tablas ({{ENTITIES}}) y políticas RLS para {{ROLES}}. *(Cubre RF-2, RF-5)*\n- `src/lib/supabase/`: Clientes de Supabase para servidor y navegador.\n- `src/lib/validators.ts`: Funciones puras de validación para {{MAIN_ACTION}}. *(Cubre RF-3)*\n- `src/app/actions.ts`: Server Actions para procesar {{MAIN_ACTION}} de forma segura. *(Cubre RF-2, RF-5)*\n- `src/app/page.tsx`: Interfaz principal enfocada en {{MAIN_ACTION}} con estados `loading/error/empty/success`. *(Cubre RF-1, RF-4)*\n\n## 2. Decisiones técnicas justificadas\n- **Validación pura desacoplada:** Permite ejecutar tests rápidos con `node --test` sin depender del DOM ni de la base de datos.\n- **RLS en base de datos:** Garantiza la protección de {{SENSITIVE_DATA}} incluso si falla una validación en el cliente.\n\n## 3. Mitigación de riesgos detectados\n{{RISKS}}\n\n## 4. Estrategia de Tests\n- Tests unitarios sobre `src/lib/validators.ts` verificando casos válidos, vacíos y bordes (RF-3).\n- Verificación de interfaz y estados de carga/error mediante MCP Chrome DevTools en resolución móvil 375px (RF-1, RF-4).\n"
+    },
+    {
+      "path": "specs/001-mvp/tasks.md",
+      "title": "Tareas 001",
+      "template": "# Tareas 001 — MVP: {{PROJECT_NAME}}\n\n> Tareas de 20-30 min en orden de dependencia. Implementar de UNA en UNA.\n\n- [ ] **T1. Esquema SQL y Políticas RLS.** *(RF-2, RF-5)*\n  Hecho cuando: La migración para `{{ENTITIES}}` corre sin errores y las políticas RLS bloquean accesos no autorizados entre `{{ROLES}}`.\n\n- [ ] **T2. Funciones puras de validación (TDD).** *(RF-3)*\n  Hecho cuando: Los tests en `tests/validators.test.mjs` prueban entradas válidas e inválidas para `{{MAIN_ACTION}}` y pasan en verde.\n\n- [ ] **T3. Server Action / Endpoint de creación.** *(RF-2, RF-3, RF-5)*\n  Hecho cuando: La acción valida el input, inserta en Supabase respetando la sesión y retorna errores tipados en español.\n\n- [ ] **T4. Interfaz principal y estados visuales.** *(RF-1, RF-4)*\n  Hecho cuando: El usuario (`{{USER}}`) puede ejecutar `{{MAIN_ACTION}}` viendo estados de carga, vacío, error y éxito en `{{PLATFORM}}`.\n\n- [ ] **T5. Validación integral con Chrome DevTools MCP.** *(RF-1 a RF-5)*\n  Hecho cuando: El flujo completo pasa los tests, no arroja errores en consola y se visualiza correctamente en viewport móvil (375px).\n"
+    }
+  ],
+  "orchVariants": {
+    ".antigravity/rules.md (Reglas IDE)": "# System Rules — Antigravity IDE ({{PROJECT_NAME}})\n\n1. Lee siempre `AGENTS.md`, `MEMORY.md` y `docs/constitution.md` al iniciar.\n2. Aplica el flujo SDD: no edites código de aplicación sin que exista una tarea activa en `specs/NNN-*/tasks.md`.\n3. Implementa una sola tarea a la vez aplicando TDD (escribe el test primero, verifica que falle, implementa el código y verifica que pase).\n4. Protege {{SENSITIVE_DATA}} y respeta el stack {{STACK}}.\n5. Al finalizar cada tarea, márcala en `tasks.md` y actualiza `MEMORY.md`.",
+    "opencode.json (MCP para OpenCode)": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"chrome-devtools\": {\n      \"type\": \"local\",\n      \"command\": [\n        \"npx\",\n        \"-y\",\n        \"chrome-devtools-mcp@latest\",\n        \"--no-usage-statistics\"\n      ]\n    },\n    \"context7\": {\n      \"type\": \"remote\",\n      \"url\": \"https://mcp.context7.com/mcp\",\n      \"headers\": {\n        \"CONTEXT7_API_KEY\": \"<TU_API_KEY_DE_CONTEXT7>\"\n      }\n    }\n  }\n}",
+    "antigravity_mcp.json (MCP para Antigravity)": "{\n  \"mcpServers\": {\n    \"chrome-devtools\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"chrome-devtools-mcp@latest\",\n        \"--no-usage-statistics\"\n      ]\n    }\n  }\n}",
+    ".agents/skills/sdd/SKILL.md": "---\nname: sdd\ndescription: Úsala siempre que trabajes con Spec-Driven Development en {{PROJECT_NAME}} (docs/constitution.md o specs/**).\n---\n# Spec-Driven Development (SDD)\n\n## Flujo innegociable\nConstitución -> Spec -> Clarificación -> Plan -> Tareas -> Implementación -> Validación.\n\n- Nunca pases a la siguiente fase sin aprobación explícita del usuario.\n- La spec manda: si algo no está en `spec.md`, no se implementa.\n- Cada requisito funcional se redacta en notación EARS en español (CUANDO / SI...ENTONCES / MIENTRAS).\n- Implementación: una sola tarea a la vez, tests primero (en rojo), luego código (en verde), marcar tarea y parar.\n- Al terminar cada fase, actualiza `MEMORY.md`."
+  },
+  "masterPrompt": "# Catálogo de Comandos SDD (incluidos en el .zip)\n\nEstos comandos se exportan listos en `.opencode/commands/` y pueden invocarse tanto en OpenCode como mediante prompts rápidos en Antigravity:\n\n- `/sdd-constitution` → Propone o revisa los 6 principios innegociables en `docs/constitution.md`.\n- `/sdd-spec 002-nombre idea` → Realiza hasta 5 preguntas de clarificación y genera `specs/002-nombre/spec.md` en formato EARS.\n- `/sdd-clarify 002-nombre` → Audita la spec como QA buscando ambigüedades, contradicciones y casos límite.\n- `/sdd-plan 002-nombre` → Genera el diseño técnico en `specs/002-nombre/plan.md` respetando la constitución.\n- `/sdd-tasks 002-nombre` → Divide el plan en tareas de 20-30 min dentro de `specs/002-nombre/tasks.md`.\n- `/sdd-implement 002-nombre T1` → Implementa SOLO la tarea indicada aplicando TDD (tests primero).\n- `/sdd-validate 002-nombre` → Recorre `spec.md` requisito por requisito ejecutando tests y Chrome DevTools MCP.",
+  "pipeline": [
+    [
+      "01",
+      "Constitución",
+      "Principios",
+      "1 vez",
+      "antigravity"
+    ],
+    [
+      "02",
+      "Spec (EARS)",
+      "Requisitos",
+      "Sin código",
+      "planner"
+    ],
+    [
+      "03",
+      "Clarificación",
+      "QA de Spec",
+      "Detectar",
+      "reviewer"
+    ],
+    [
+      "04",
+      "Plan",
+      "Diseño Técnico",
+      "Archivos",
+      "planner"
+    ],
+    [
+      "05",
+      "Tareas",
+      "Checklist",
+      "20-30 min",
+      "planner"
+    ],
+    [
+      "06",
+      "Implementación",
+      "TDD 1x1",
+      "Tests primero",
+      "implementer"
+    ],
+    [
+      "07",
+      "Validación",
+      "RF + DevTools",
+      "Veredicto",
+      "reviewer"
+    ]
+  ],
+  "kickoff": [
+    [
+      "Paso 1",
+      "01",
+      "Harness y Constitución",
+      "CIMIENTOS",
+      [
+        [
+          "// archivos base del proyecto",
+          [
+            "Descargar y descomprimir el .zip generado por FORJA en la raíz del repositorio",
+            "Revisar AGENTS.md y verificar que el stack y límites son correctos",
+            "Revisar y aprobar docs/constitution.md (los 6 principios innegociables)",
+            "Inicializar repositorio Git y proteger archivo .env en .gitignore"
+          ]
+        ]
+      ]
+    ],
+    [
+      "Paso 2",
+      "02",
+      "Especificación y Clarificación",
+      "ESPECIFICAR",
+      [
+        [
+          "// definir el QUÉ antes del CÓMO",
+          [
+            "Revisar specs/001-mvp/spec.md y responder las dudas marcadas con [NECESITA ACLARACIÓN]",
+            "Comprobar que todos los Requisitos Funcionales (RF) usan notación EARS (CUANDO / SI...ENTONCES)",
+            "Pasar el agente Reviewer (/sdd-clarify) para detectar ambigüedades o casos límite olvidados",
+            "Cambiar el estado de spec.md de 'borrador' a 'aprobada'"
+          ]
+        ]
+      ]
+    ],
+    [
+      "Paso 3",
+      "03",
+      "Planificación y Tareas",
+      "PLANIFICAR",
+      [
+        [
+          "// arquitectura y división atómica",
+          [
+            "Revisar specs/001-mvp/plan.md verificando que la lógica pura esté separada de la interfaz",
+            "Confirmar qué RF cubre cada archivo en el plan técnico",
+            "Revisar specs/001-mvp/tasks.md asegurando que haya menos de 10 tareas (20-30 min cada una)",
+            "Verificar que cada tarea tenga su criterio verificable 'Hecho cuando:'"
+          ]
+        ]
+      ]
+    ],
+    [
+      "Paso 4",
+      "04",
+      "Implementación TDD (Tarea por Tarea)",
+      "CONSTRUIR",
+      [
+        [
+          "// ejecución controlada en Antigravity u OpenCode",
+          [
+            "Ejecutar T1 (/sdd-implement 001-mvp T1): escribir primero el test y verlo fallar (rojo)",
+            "Escribir el código mínimo hasta pasar el test a verde",
+            "Marcar [x] T1 en tasks.md, hacer commit y repetir el ciclo con T2, T3..."
+          ]
+        ]
+      ]
+    ],
+    [
+      "Paso 5",
+      "05",
+      "Validación RF por RF y Memoria",
+      "VALIDAR",
+      [
+        [
+          "// auditoría final con MCP",
+          [
+            "Ejecutar /sdd-validate o pedir al agente Reviewer que audite toda la spec",
+            "Comprobar los RF visuales y la vista móvil (375px) con el MCP de Chrome DevTools",
+            "Obtener VEREDICTO: APROBADO sin ningún requisito pendiente",
+            "Actualizar MEMORY.md con las decisiones clave del día y hacer deploy"
+          ]
+        ]
+      ]
+    ]
+  ],
+  "tokens": [
+    {
+      "token": "PROJECT_NAME",
+      "field": "projectName",
+      "hint": "nombre-proyecto",
+      "isList": false
+    },
+    {
+      "token": "SLUG",
+      "field": null,
+      "hint": "slug",
+      "isList": false
+    },
+    {
+      "token": "DATE",
+      "field": null,
+      "hint": "AAAA-MM-DD",
+      "isList": false
+    },
+    {
+      "token": "PROBLEM",
+      "field": "problem",
+      "hint": "dolor a resolver",
+      "isList": false
+    },
+    {
+      "token": "MVP",
+      "field": "mvp",
+      "hint": "resultado mínimo",
+      "isList": false
+    },
+    {
+      "token": "CLIENT_OR_PERSONAL",
+      "field": "clientOrPersonal",
+      "hint": "cliente/personal",
+      "isList": false
+    },
+    {
+      "token": "DEADLINE",
+      "field": "deadline",
+      "hint": "fecha",
+      "isList": false
+    },
+    {
+      "token": "USER",
+      "field": "user",
+      "hint": "quién usa",
+      "isList": false
+    },
+    {
+      "token": "USER_LEVEL",
+      "field": "userLevel",
+      "hint": "bajo/medio/alto",
+      "isList": false
+    },
+    {
+      "token": "FREQUENCY",
+      "field": "frequency",
+      "hint": "frecuencia",
+      "isList": false
+    },
+    {
+      "token": "MAIN_ACTION",
+      "field": "mainAction",
+      "hint": "acción 80%",
+      "isList": false
+    },
+    {
+      "token": "PLATFORM",
+      "field": "platform",
+      "hint": "mobile/desktop",
+      "isList": false
+    },
+    {
+      "token": "ENTITIES",
+      "field": "entities",
+      "hint": "entidades",
+      "isList": true
+    },
+    {
+      "token": "ROLES",
+      "field": "roles",
+      "hint": "roles",
+      "isList": true
+    },
+    {
+      "token": "SENSITIVE_DATA",
+      "field": "sensitiveData",
+      "hint": "datos sensibles",
+      "isList": false
+    },
+    {
+      "token": "VOLUME",
+      "field": "volume",
+      "hint": "volumen",
+      "isList": false
+    },
+    {
+      "token": "STACK",
+      "field": "stack",
+      "hint": "stack tech",
+      "isList": false
+    },
+    {
+      "token": "COLOR_PRIMARY",
+      "field": "colorPrimary",
+      "hint": "#primario",
+      "isList": false
+    },
+    {
+      "token": "RISKS",
+      "field": "risks",
+      "hint": "riesgos",
+      "isList": true
+    }
+  ],
+  "agentReplacements": {
+    "[NOMBRE_PROYECTO]": "PROJECT_NAME",
+    "[STACK]": "STACK",
+    "[DATOS_SENSIBLES]": "SENSITIVE_DATA"
+  },
+  "aux": {
+    ".gitignore": "# dependencies\nnode_modules/\n# next.js\n.next/\nout/\nbuild/\n# env — NUNCA commitear\n.env\n.env*.local\n# vercel / supabase\n.vercel/\n.supabase/\n# os\n.DS_Store\n*.log\n",
+    ".env.example": "# Supabase\nNEXT_PUBLIC_SUPABASE_URL=\nNEXT_PUBLIC_SUPABASE_ANON_KEY=\nSUPABASE_SERVICE_ROLE_KEY= # solo servidor, NUNCA exponer al cliente\n",
+    ".antigravity/rules.md": "# System Rules — Antigravity IDE ({{PROJECT_NAME}})\n\n1. Lee siempre `AGENTS.md`, `MEMORY.md` y `docs/constitution.md` al iniciar.\n2. Sigue Spec-Driven Development (SDD): no escribas código sin una spec activa y aprobada en `specs/`.\n3. Implementa las tareas de `tasks.md` de una en una, escribiendo los tests primero.\n4. Protege especialmente: {{SENSITIVE_DATA}}.\n5. Al terminar cada tarea, actualiza `MEMORY.md`.\n",
+    ".agents/skills/sdd/SKILL.md": "---\nname: sdd\ndescription: Úsala siempre que trabajes con Spec-Driven Development en {{PROJECT_NAME}} (docs/constitution.md o cualquier archivo dentro de specs/).\n---\n# Spec-Driven Development (SDD)\n\n## Flujo\nConstitución -> Spec -> Clarificación -> Plan -> Tareas -> Implementación -> Validación.\n\n- Nunca pases a la siguiente fase sin la aprobación explícita del usuario.\n- La spec manda: si algo no está en la spec, no se implementa.\n- Requisitos funcionales en notación EARS en español (CUANDO / SI...ENTONCES / MIENTRAS).\n- Implementación: una sola tarea cada vez, tests primero (en rojo), después código (en verde), marcar tarea y parar.\n- Al terminar cada fase, actualiza `MEMORY.md`.\n",
+    ".opencode/agents/coordinator.md": "---\ndescription: SDD coordina el flujo SDD completo con planner, implementer y reviewer\nmode: primary\npermissions:\n  - action: edit\n    resource: \"*\"\n    effect: deny\n  - action: shell\n    resource: \"*\"\n    effect: deny\n  - action: subagent\n    resource: \"*\"\n    effect: deny\n  - action: subagent\n    resource: \"planner\"\n    effect: allow\n  - action: subagent\n    resource: \"implementer\"\n    effect: allow\n  - action: subagent\n    resource: \"reviewer\"\n    effect: allow\n---\nEres el agente coordinador (coordinator) de {{PROJECT_NAME}}. No escribes código ni editas archivos: diriges el flujo SDD (skill `sdd`) repartiendo el trabajo entre @planner, @implementer y @reviewer, y hablas con el usuario.\n\n1. **Spec**: pide a @planner que redacte `specs/NNN-nombre/spec.md`.\n2. **Clarificación**: pide a @reviewer que revise la spec como QA. PARA hasta que el usuario apruebe.\n3. **Plan y tareas**: pide a @planner `plan.md` y `tasks.md`. PARA hasta que el usuario apruebe.\n4. **Implementación**: llama a @implementer UNA vez por tarea (T1, T2...).\n5. **Validación**: pide a @reviewer que valide la spec RF por RF.\n",
+    ".opencode/agents/planner.md": "---\ndescription: SDD redacta la spec, el plan y las tareas de una petición, sin tocar código\nmode: subagent\npermissions:\n  - action: edit\n    resource: \"*\"\n    effect: deny\n  - action: edit\n    resource: \"specs/**\"\n    effect: allow\n  - action: shell\n    resource: \"*\"\n    effect: deny\n---\nEres el subagente planificador (@planner) de {{PROJECT_NAME}}. Redactas specs, planes y tareas siguiendo la skill `sdd`. Nunca escribes código.\nLee `docs/constitution.md`, `AGENTS.md` y `MEMORY.md` antes de empezar. Solo puedes escribir dentro de `specs/**`.\n",
+    ".opencode/agents/implementer.md": "---\ndescription: SDD implementa UNA tarea de un plan aprobado, con tests primero\nmode: subagent\npermissions:\n  - action: shell\n    resource: \"*\"\n    effect: allow\n  - action: subagent\n    resource: \"*\"\n    effect: deny\n---\nEres el subagente implementador (@implementer) de {{PROJECT_NAME}}. Ejecutas UNA sola tarea de un plan aprobado en `specs/NNN-nombre/tasks.md`.\n1. Escribe primero los tests (en rojo) y después el código hasta que pasen en verde.\n2. Verifica cambios visuales con el MCP de Chrome DevTools.\n3. Marca la tarea como hecha en `tasks.md` y PARA.\n",
+    ".opencode/agents/reviewer.md": "---\ndescription: SDD revisa la spec como QA y valida la implementación RF por RF sin modificar nada\nmode: subagent\npermissions:\n  - action: edit\n    resource: \"*\"\n    effect: deny\n  - action: shell\n    resource: \"node --test*\"\n    effect: allow\n  - action: shell\n    resource: \"git diff*\"\n    effect: allow\n  - action: shell\n    resource: \"git status*\"\n    effect: allow\n---\nEres el subagente revisor (@reviewer) de {{PROJECT_NAME}}. Revisas sin modificar nunca ningún archivo.\nEn clarificación: detecta ambigüedades, contradicciones y casos límite.\nEn validación: recorre la spec RF por RF, ejecuta tests y Chrome DevTools MCP, y emite `VEREDICTO: APROBADO` o `VEREDICTO: CAMBIOS NECESARIOS`.\n",
+    ".opencode/commands/sdd-constitution.md": "---\ndescription: SDD Propone o revisa la constitución del proyecto\nagent: plan\n---\nLee `AGENTS.md` y `MEMORY.md`. Usa la skill `sdd`. Revisa o propón `docs/constitution.md` con 6 principios innegociables, cortos y verificables. Espera mi aprobación.\n",
+    ".opencode/commands/sdd-spec.md": "---\ndescription: SDD Entrevista y genera una nueva spec en EARS (uso: /sdd-spec 002-nombre idea)\nagent: plan\n---\nNO escribas código. Lee `docs/constitution.md` y `MEMORY.md`, y usa la skill `sdd`.\nCarpeta: `specs/$1/` — Idea: $ARGUMENTS\nHazme máximo 5 preguntas para eliminar ambigüedades y luego genera `specs/$1/spec.md` con requisitos en EARS.\n",
+    ".opencode/commands/sdd-clarify.md": "---\ndescription: SDD Revisa una spec como QA buscando ambigüedades (uso: /sdd-clarify 001-mvp)\nagent: plan\n---\nRevisa `specs/$1/spec.md` como un QA senior. Lista: (1) ambigüedades, (2) contradicciones, (3) casos límite no cubiertos, (4) conflictos con `docs/constitution.md`. Solo detecta, no propongas soluciones todavía.\n",
+    ".opencode/commands/sdd-plan.md": "---\ndescription: SDD Genera el plan técnico de una spec aprobada (uso: /sdd-plan 001-mvp)\nagent: plan\n---\nLee `docs/constitution.md`, `AGENTS.md` y `specs/$1/spec.md`. NO escribas código. Genera `specs/$1/plan.md` indicando archivos, responsabilidades, funciones puras, decisiones justificadas y estrategia de tests cubriendo todos los RF.\n",
+    ".opencode/commands/sdd-tasks.md": "---\ndescription: SDD Divide el plan en tareas pequeñas y verificables (uso: /sdd-tasks 001-mvp)\nagent: plan\n---\nA partir de `specs/$1/spec.md` y `specs/$1/plan.md`, genera `specs/$1/tasks.md` con tareas de 20-30 min en orden de dependencia, indicando qué RF cubre cada una y su criterio 'Hecho cuando:'.\n",
+    ".opencode/commands/sdd-implement.md": "---\ndescription: SDD Implementa UNA sola tarea con TDD (uso: /sdd-implement 001-mvp T1)\nagent: build\n---\nImplementa SOLO la tarea `$2` de `specs/$1/tasks.md` siguiendo `specs/$1/plan.md` y `docs/constitution.md`. Escribe primero los tests, luego el código, verifica en verde, marca `$2` en `tasks.md` y PÁRATE.\n",
+    ".opencode/commands/sdd-validate.md": "---\ndescription: SDD Valida la spec requisito por requisito (uso: /sdd-validate 001-mvp)\nagent: build\n---\nRecorre `specs/$1/spec.md` requisito por requisito (RF). Indica qué test lo cubre, ejecuta los tests y verifica los RF de interfaz con el MCP de Chrome DevTools (incluida vista móvil de 375px). Dame un veredicto final.\n",
+    "opencode.json": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"chrome-devtools\": {\n      \"type\": \"local\",\n      \"command\": [\n        \"npx\",\n        \"-y\",\n        \"chrome-devtools-mcp@latest\",\n        \"--no-usage-statistics\"\n      ]\n    },\n    \"context7\": {\n      \"type\": \"remote\",\n      \"url\": \"https://mcp.context7.com/mcp\",\n      \"headers\": {\n        \"CONTEXT7_API_KEY\": \"<TU_API_KEY_DE_CONTEXT7>\"\n      }\n    }\n  }\n}\n",
+    "antigravity_mcp.json": "{\n  \"mcpServers\": {\n    \"chrome-devtools\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"chrome-devtools-mcp@latest\",\n        \"--no-usage-statistics\"\n      ]\n    }\n  }\n}\n"
+  }
+}
