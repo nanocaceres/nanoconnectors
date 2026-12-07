@@ -238,6 +238,7 @@ export function getAdaptedDocTemplate(docPath: string, rawTemplate: string): str
     if (project.includeCraftAnythingMcp) {
       tpl += `\n## MCP Craft Anything (Clean-Room Study & Verify)\n- Servidor MCP \`craft-anything-cli mcp\` configurado en \`opencode.json\` y \`antigravity_mcp.json\`.\n- Úsalo en fase de análisis para inspeccionar webs de referencia y en \`/sdd-validate\` para verificar paridad visual en 1440px, 1024px, 768px y 390px.\n`;
     }
+    tpl += `\n## Auditoría Continua por Fase (Checkpoints)\n- Al terminar CADA tarea (\`T1\`, \`T2\`, ...), antes de marcar \`[x]\` en \`tasks.md\`: ejecuta los hooks de \`.opencode/hooks/hooks.json\`, verifica que no haya secretos ni paquetes vulnerables (\`npm audit\`) y actualiza \`MEMORY.md\`.\n`;
   }
 
   if (docPath === 'docs/constitution.md') {
@@ -371,6 +372,17 @@ export function getSecurityRuleText(): string {
 
 export function getAdaptedAuxFile(filename: string, rawContent: string): string {
   const filled = fillDoc(rawContent);
+
+  if (filename === '.opencode/commands/sdd-validate.md') {
+    let out =
+      filled +
+      `\n## Auditoría Extra de Seguridad Continua (Obligatoria)\n1. Ejecuta \`npm audit --audit-level=high\` (si hay \`package-lock.json\`).\n2. Verifica cero secretos/tokens hardcodeados y controles anti-IDOR en rutas/mutaciones.\n3. Ejecuta los checks activos de \`.opencode/hooks/hooks.json\`.\n`;
+    if (project.includeCraftAnythingMcp) {
+      out += `4. Usa el MCP **craft-anything** para comparar paridad estructural y visual en 1440px, 1024px, 768px y 390px antes de emitir el veredicto.\n`;
+    }
+    return out;
+  }
+
   if (!project.includeCraftAnythingMcp) return filled;
 
   if (filename === 'opencode.json') {
@@ -399,13 +411,6 @@ export function getAdaptedAuxFile(filename: string, rawContent: string): string 
     } catch {
       return filled;
     }
-  }
-
-  if (filename === '.opencode/commands/sdd-validate.md') {
-    return (
-      filled +
-      `\nAdicionalmente, si el proyecto replica o adapta una web de referencia, usa el MCP **craft-anything** para comparar paridad estructural y visual en 1440px, 1024px, 768px y 390px antes de emitir el veredicto.\n`
-    );
   }
 
   return filled;
