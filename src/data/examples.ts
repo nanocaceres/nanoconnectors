@@ -99,7 +99,7 @@ export const EXAMPLE_PRESETS: ProjectExamplePreset[] = [
     archetype: 'saas_b2b',
     backendTier: 'postgres_prisma',
     gateGuardLevel: 'strict',
-    activeSpecialists: ['rls-privacy-sentinel', 'security-reviewer', 'silent-failure-hunter', 'build-error-resolver'],
+    activeSpecialists: ['rls-privacy-sentinel', 'security-reviewer', 'tdd-test-architect', 'silent-failure-hunter'],
     fields: {
       projectName: 'NexaERP',
       problem: 'Pymes distribuidoras controlan inventario, compras y facturación en hojas de cálculo desconectadas.',

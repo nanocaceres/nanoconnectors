@@ -184,7 +184,14 @@ export function getAdaptedDocTemplate(docPath: string, rawTemplate: string): str
       '- **Stack:** {{STACK}}',
       `- **Stack:** {{STACK}}\n- **Despliegue / Presupuesto:** ${budgetLabel}`
     );
-    tpl += `\n## Squad de Especialistas Activos (Arquetipo: ${arch.label})\n${squadList}\n\n## Guardarraíles GateGuard (Nivel: ${project.gateGuardLevel.toUpperCase()})\n- Hooks de control activo en \`.opencode/hooks/hooks.json\`.\n\n## Motor de Persistencia (Tier: ${tier.label})\n- **Presupuesto:** ${budgetLabel}\n- **Stack de datos:** ${tier.shortTag}\n`;
+    tpl += `\n## Squad de Especialistas Activos (Arquetipo: ${arch.label})\n${squadList}\n`;
+    const frontendRelay = ['taste-art-director', 'ui-motion-designer', 'copy-seo-strategist', 'lighthouse-qa'].filter((id) =>
+      project.activeSpecialists.includes(id)
+    );
+    if (frontendRelay.length >= 2) {
+      tpl += `\n### Orden de Relevo Frontend (Sin Solapamiento)\n${frontendRelay.map((id, i) => `${i + 1}. \`@${id}\``).join(' ➔ ')}\n`;
+    }
+    tpl += `\n## Guardarraíles GateGuard (Nivel: ${project.gateGuardLevel.toUpperCase()})\n- Hooks de control activo en \`.opencode/hooks/hooks.json\`.\n\n## Motor de Persistencia (Tier: ${tier.label})\n- **Presupuesto:** ${budgetLabel}\n- **Stack de datos:** ${tier.shortTag}\n`;
 
     if (project.backendTier === 'none') {
       tpl = tpl.replace(

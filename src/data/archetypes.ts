@@ -19,7 +19,7 @@ export const ARCHETYPES: Record<ArchetypeKey, ArchetypeConfig> = {
     defaultVolume: '~10.000 visitas/mes, 200 páginas/entradas administradas',
     defaultRisks:
       'Sobrepeso de plugins innecesarios que arruine Core Web Vitals (<70 en móvil)\nCampos ACF sin sanitización en plantillas exponiendo vulnerabilidades XSS\nIncompatibilidad de theme.json ante actualizaciones de WordPress Core',
-    defaultSquad: ['wp-theme-architect', 'gutenberg-block-crafter', 'taste-art-director', 'ui-motion-designer'],
+    defaultSquad: ['wp-theme-architect', 'gutenberg-block-crafter', 'taste-art-director'],
     gateGuard: 'standard',
     defaultBackend: 'wordpress'
   },
@@ -41,7 +41,7 @@ export const ARCHETYPES: Record<ArchetypeKey, ArchetypeConfig> = {
     defaultVolume: '~5.000 visitas/mes, 150 leads/mes',
     defaultRisks:
       'Carga lenta de imágenes afectando el puntaje Lighthouse (<90)\nLayout shifts (CLS) provocados por fuentes externas y animaciones\nFormularios no optimizados para conversión en pantallas de 390px',
-    defaultSquad: ['taste-art-director', 'ui-motion-designer', 'copy-seo-strategist', 'lighthouse-qa'],
+    defaultSquad: ['taste-art-director', 'ui-motion-designer', 'copy-seo-strategist'],
     gateGuard: 'standard',
     defaultBackend: 'none'
   },
@@ -85,7 +85,7 @@ export const ARCHETYPES: Record<ArchetypeKey, ArchetypeConfig> = {
     defaultVolume: '50 empresas clientes, 30.000 registros/mes',
     defaultRisks:
       'Fuga de datos entre organizaciones (falla de tenant isolation)\nServer Actions ejecutando mutaciones sin verificar rol de organización\nConsultas masivas no paginadas que agotan el pool de conexiones',
-    defaultSquad: ['rls-privacy-sentinel', 'security-reviewer', 'silent-failure-hunter'],
+    defaultSquad: ['rls-privacy-sentinel', 'security-reviewer', 'tdd-test-architect', 'silent-failure-hunter'],
     gateGuard: 'strict',
     defaultBackend: 'postgres_prisma'
   },
@@ -107,7 +107,7 @@ export const ARCHETYPES: Record<ArchetypeKey, ArchetypeConfig> = {
     defaultVolume: '800 pedidos/mes, 10.000 visitas/mes',
     defaultRisks:
       'Inconsistencia de inventario ante compras concurrentes simultáneas\nWebhooks de pago procesados sin validación criptográfica en el servidor\nFuga de órdenes de compra entre clientes por políticas RLS permisivas',
-    defaultSquad: ['taste-art-director', 'copy-seo-strategist', 'security-reviewer', 'lighthouse-qa'],
+    defaultSquad: ['taste-art-director', 'security-reviewer', 'tdd-test-architect'],
     gateGuard: 'strict',
     defaultBackend: 'supabase'
   },
@@ -151,7 +151,7 @@ export const ARCHETYPES: Record<ArchetypeKey, ArchetypeConfig> = {
     defaultVolume: 'estimado inicial',
     defaultRisks:
       'Pérdida de trazabilidad por falta de tests previos (TDD)\nExposición involuntaria de variables de entorno en el cliente\nDesalineación entre la especificación y el código entregado',
-    defaultSquad: ['build-error-resolver', 'code-simplifier'],
+    defaultSquad: ['tdd-test-architect', 'build-error-resolver', 'code-simplifier'],
     gateGuard: 'standard',
     defaultBackend: 'sqlite_turso'
   }

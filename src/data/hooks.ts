@@ -7,9 +7,9 @@ export const HOOK_CATALOG: HookRule[] = [
     matcher: 'Write|Edit',
     level: 'standard',
     archetypes: ['all'],
-    description: 'Impide editar código fuente si no existe una tarea activa en specs/.',
+    description: 'Impide editar código fuente si no existe la carpeta specs/ con una spec activa.',
     command:
-      'node -e "const f=require(\'fs\');if(!f.existsSync(\'specs/\')){console.error(\'[GateGuard] Error: No se puede editar código sin una spec activa en specs/\');process.exit(1);}"'
+      'node -e "const fs=require(\'fs\');if(!fs.existsSync(\'specs\')){console.error(\'[GateGuard] Bloqueado: No se puede editar código sin una spec activa en specs/\');process.exit(1);}"'
   },
   {
     id: 'gate-sensitive-data-guard',
@@ -18,8 +18,9 @@ export const HOOK_CATALOG: HookRule[] = [
     level: 'standard',
     archetypes: ['all'],
     description:
-      'Intercepta y aborta si el agente intenta escribir credenciales o variables de sensitiveData en el cliente.',
-    command: 'node -e "/* GateGuard: Bloquea filtración de sensitiveData en código fuente */"'
+      'Escanea src/ y aborta con exit(1) si detecta secretos de servidor en componentes "use client" o variables NEXT_PUBLIC_*.',
+    command:
+      'node -e "const fs=require(\'fs\'),p=require(\'path\');const walk=d=>fs.existsSync(d)?fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(p.join(d,e.name)):p.join(d,e.name)):[];const sec=/(SUPABASE_SERVICE_ROLE_KEY|STRIPE_SECRET_KEY|MERCADOPAGO_ACCESS_TOKEN|RESEND_API_KEY|DATABASE_URL)/;for(const f of walk(\'src\')){if(!/\\.(ts|tsx|js|jsx)$/.test(f))continue;const c=fs.readFileSync(f,\'utf8\');if((/[\'\\"]use client[\'\\"]/.test(c)&&sec.test(c))||/NEXT_PUBLIC_[A-Z0-9_]*(SECRET|SERVICE_ROLE|PASSWORD|PRIVATE)/.test(c)){console.error(\'[GateGuard] Bloqueado: posible fuga de secreto en cliente -> \'+f);process.exit(1);}}"'
   },
   {
     id: 'gate-taste-browser-audit',
@@ -28,9 +29,9 @@ export const HOOK_CATALOG: HookRule[] = [
     level: 'standard',
     archetypes: ['landing_brand', 'portfolio', 'ecommerce', 'wordpress_site'],
     description:
-      'Inspecciona con Chrome DevTools MCP a 1440/1024/768/390px: cero overflow horizontal, cero fondos vacíos y fuentes cargadas.',
+      'Verifica meta viewport y recuerda auditar con Chrome DevTools MCP en 1440, 1024, 768 y 390px.',
     command:
-      'echo "[GateGuard Taste-Skill] Ejecutando verificación visual en 1440, 1024, 768 y 390px..."'
+      'node -e "const fs=require(\'fs\');for(const f of [\'index.html\',\'src/app/layout.tsx\']){if(fs.existsSync(f)&&!/viewport/.test(fs.readFileSync(f,\'utf8\'))){console.error(\'[GateGuard Taste] Falta meta viewport en \'+f);process.exit(1);}}console.log(\'[GateGuard Taste-Skill] OK. Recuerda verificar 1440/1024/768/390px en Chrome DevTools MCP.\');"'
   },
   {
     id: 'gate-motion-performance',
@@ -39,9 +40,9 @@ export const HOOK_CATALOG: HookRule[] = [
     level: 'standard',
     archetypes: ['landing_brand', 'portfolio', 'wordpress_site', 'social_network', 'ecommerce'],
     description:
-      'Detecta y rechaza "transition: all", scale(0) en popovers o animaciones fuera de transform/opacity.',
+      'Escanea src/ y bloquea con exit(1) si encuentra "transition: all", "transition-all" o "scale(0)".',
     command:
-      'node -e "/* GateGuard Motion Craft: Valida curvas ease-out y propiedades compuestas */"'
+      'node -e "const fs=require(\'fs\'),p=require(\'path\');const walk=d=>fs.existsSync(d)?fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(p.join(d,e.name)):p.join(d,e.name)):[];for(const f of walk(\'src\')){if(!/\\.(css|ts|tsx|js|jsx|astro|php)$/.test(f))continue;const c=fs.readFileSync(f,\'utf8\');if(/transition\\s*:\\s*all\\b|\\btransition-all\\b|scale\\(\\s*0\\s*\\)/.test(c)){console.error(\'[GateGuard Motion] Bloqueado en \'+f+\': evita transition:all, transition-all o scale(0). Usa transform/opacity y scale(0.95).\');process.exit(1);}}"'
   },
   {
     id: 'gate-strict-rls-check',
@@ -50,9 +51,9 @@ export const HOOK_CATALOG: HookRule[] = [
     level: 'strict',
     archetypes: ['social_network', 'saas_b2b', 'ecommerce'],
     description:
-      'Bloquea cualquier sentencia CREATE TABLE que no venga acompañada de ENABLE ROW LEVEL SECURITY.',
+      'Escanea supabase/migrations/*.sql y bloquea con exit(1) cualquier CREATE TABLE sin ENABLE ROW LEVEL SECURITY.',
     command:
-      'node -e "/* GateGuard: Valida cláusula ENABLE ROW LEVEL SECURITY en migraciones */"'
+      'node -e "const fs=require(\'fs\'),p=require(\'path\');const d=\'supabase/migrations\';if(fs.existsSync(d)){for(const f of fs.readdirSync(d)){if(!f.endsWith(\'.sql\'))continue;const c=fs.readFileSync(p.join(d,f),\'utf8\');if(/create\\s+table/i.test(c)&&!/enable\\s+row\\s+level\\s+security/i.test(c)){console.error(\'[GateGuard RLS] Bloqueado: falta ENABLE ROW LEVEL SECURITY en \'+f);process.exit(1);}}}"'
   },
   {
     id: 'gate-suggest-compact',

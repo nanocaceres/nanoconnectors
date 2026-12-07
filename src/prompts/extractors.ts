@@ -23,6 +23,7 @@ Tu trabajo:
    - "rls-privacy-sentinel" (Políticas RLS estrictas y seguridad de datos)
    - "silent-failure-hunter" (Caza de errores asíncronos y fallos silenciosos)
    - "security-reviewer" (OWASP, validación Zod y protección de credenciales)
+   - "tdd-test-architect" (Tests en rojo antes del código, casos borde, concurrencia y webhooks)
    - "build-error-resolver" (Compilación TypeScript y bundlers)
    - "code-simplifier" (Poda de código muerto y anti-bloat)
 
